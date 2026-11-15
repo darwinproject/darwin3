@@ -93,7 +93,7 @@ C---+----1----+----2----+----3----+----4----+----5----+----6----+----7-|--+----|
       CALL DIAGNOSTICS_ADDTOLIST( diagNum,
      I           diagName, diagCode, diagUnits, diagTitle, 0, myThid )
 
-#ifdef DARWIN_ALLOW_CSTORE
+#ifdef DARWIN_ALLOW_EXUDATION
       WRITE(diagName,'(A)')'EXU'
       WRITE(diagTitle,'(A)')'Carbon exudation'
       diagUnits = 'mmol C/m^3/s    '
@@ -734,8 +734,8 @@ C-      use units & names from data.ptracers :
 # endif /* DARWIN_MACROMOLECULAR_GROWTH */
 #endif /* DARWIN_DIAG_PERTYPE */
 
-#ifdef DARWIN_ALLOW_CSTORE
-#ifdef DARWIN_ALLOW_CSTORE_DIAGS
+#ifdef DARWIN_ALLOW_EXUDATION
+#ifdef DARWIN_ALLOW_EXUDATION_DIAGS
       DO j = 1, nPhoto
         WRITE(diagName,'(A,I4.4)')'EXU',j
         WRITE(diagTitle,'(A,I4)')'Exudation plankton ',j

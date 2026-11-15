@@ -1218,7 +1218,7 @@ C === diagnostics ======================================================
      &       0,Nr,2,bi,bj,myThid)
        CALL DIAGNOSTICS_FILL(diags(1-OLx,1-OLy,1,iDenitN),'DenitN  ',
      &       0,Nr,2,bi,bj,myThid)
-#ifdef DARWIN_ALLOW_CSTORE
+#ifdef DARWIN_ALLOW_EXUDATION
        CALL DIAGNOSTICS_FILL(diags(1-OLx,1-OLy,1,iEX),   'EXU     ',
      &       0,Nr,2,bi,bj,myThid)
        CALL DIAGNOSTICS_FILL(diags(1-OLx,1-OLy,1,iGW),   'BioSyn  ',
@@ -1468,8 +1468,8 @@ C      diags(iCons*) for convenience
        ENDDO
 # endif
 #endif
-#ifdef DARWIN_ALLOW_CSTORE
-#ifdef DARWIN_ALLOW_CSTORE_DIAGS
+#ifdef DARWIN_ALLOW_EXUDATION
+#ifdef DARWIN_ALLOW_EXUDATION_DIAGS
        DO iTr=1,nPhoto
         WRITE(diagname, '(A,I4.4)') 'EXU', iTr
         CALL DIAGNOSTICS_FILL(diags(1-OLx,1-OLy,1,iEXplank+iTr-1),

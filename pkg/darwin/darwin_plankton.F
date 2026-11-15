@@ -341,7 +341,7 @@ C@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
       _RL denit, denitNH4
 #endif
 
-#ifdef DARWIN_ALLOW_CSTORE
+#ifdef DARWIN_ALLOW_EXUDATION
       _RL Dmd_NC
       _RL Dmd_PC
       _RL Dmd_SiC
@@ -557,7 +557,7 @@ C==== Initialize accumulators ==========================================
       fnut_sum = 0.0 _d 0
       X_photo = 0.0 _d 0
 
-#ifdef DARWIN_ALLOW_CSTORE
+#ifdef DARWIN_ALLOW_EXUDATION
       excC = 0.0
 #endif
 
@@ -882,13 +882,13 @@ C       to not use PO4, ..., set ksatPO4=0 and vmaxPO4=0 (if DARWIN_ALLOW_PQUOTA
 C       or R_PC=0 (if not)
 C       the result will be limitp = 1, uptakePO4 = 0
 
-C       CSTORE/exudation:
+C       Exudation/CSTORE:
 C       Dmd_XC means the amount of carbon needed for biosynthesis when X
 C       is the limiting nutrient.  To find the lowest demand (maximum
 C       achievable growth rate), start with a large value.  Quota
-C       elements will be handled further down in a dedicatd CSTORE
+C       elements will be handled further down in a dedicatd exudation
 C       section.
-#ifdef DARWIN_ALLOW_CSTORE
+#ifdef DARWIN_ALLOW_EXUDATION
         Dmd_min = HUGE(Dmd_min)
 #endif
 
@@ -908,7 +908,7 @@ c       normalized Droop limitation
         limitp = MIN(1 _d 0, (1.0-Qpmin(j)/MAX(Qpmin(j), Qp(j)))/
      &                       (1.0-Qpmin(j)/Qpmax(j)))
 #else /* no PQUOTA */
-# ifdef DARWIN_ALLOW_CSTORE
+# ifdef DARWIN_ALLOW_EXUDATION
         IF (R_PC(j) .GT. 0 _d 0) THEN
           Dmd_PC = vmaxPO4(j)*MM_PO4*uptakeTempFunc*X(j)/R_PC(j)
           Dmd_min = MIN(Dmd_min, Dmd_PC)
@@ -936,7 +936,7 @@ c       linear limitation
         limitsi = MAX(0 _d 0, MIN(1 _d 0, (Qsi(j) - Qsimin(j))/
      &                                    (Qsimax(j) - Qsimin(j)) ))
 #else /* no SIQUOTA */
-# ifdef DARWIN_ALLOW_CSTORE
+# ifdef DARWIN_ALLOW_EXUDATION
         IF (R_SiC(j) .GT. 0 _d 0) THEN
           Dmd_SiC = VmaxSiO2(j)*MM_SiO2*uptakeTempFunc*X(j)/R_SiC(j)
           Dmd_min = MIN(Dmd_min, Dmd_SiC)
@@ -964,7 +964,7 @@ c       normalized Droop limitation
      &                        (1.0-Qfemin(j)/Qfemax(j)))
 #else /* no FEQUOTA */
 C iron limit is applied in Geider
-# ifdef DARWIN_ALLOW_CSTORE
+# ifdef DARWIN_ALLOW_EXUDATION
         IF (R_FeC(j) .GT. 0 _d 0) THEN
           Dmd_FeC = vmaxFeT(j)*MM_FeT*uptakeTempFunc*X(j)/R_FeC(j)
           Dmd_min = MIN(Dmd_min, Dmd_FeC)
@@ -1019,7 +1019,7 @@ C       normalize to sum 1
           fracNO2 = 0 _d 0
           fracNO3 = 0 _d 0
         ENDIF
-# ifdef DARWIN_ALLOW_CSTORE
+# ifdef DARWIN_ALLOW_EXUDATION
 C       compute maximum N uptake and C demand by N
         uptakeNH4 = vmaxNH4(j)*limitNH4*uptakeTempFunc*X(j)
         uptakeNO2 = vmaxNO2(j)*limitNO2*uptakeTempFunc*X(j)
@@ -1040,7 +1040,7 @@ C if diazo, all fracN* == 0 but want no N limitation
         ENDIF
 #endif /* DARWIN_ALLOW_NQUOTA */
 
-#ifdef DARWIN_ALLOW_CSTORE
+#ifdef DARWIN_ALLOW_EXUDATION
 C       will apply limits for quota elements to growth rate instead
         limitnut = 1 _d 0
 #else
@@ -1118,7 +1118,7 @@ C         only 1 waveband without DARWIN_ALLOW_GEIDER
 #endif /* DARWIN_ALLOW_GEIDER */
 
 #ifdef DARWIN_DIAG_PERTYPE
-# ifdef DARWIN_ALLOW_CSTORE
+# ifdef DARWIN_ALLOW_EXUDATION
         IF (Dmd_min .EQ. Dmd_NC) diags(ilimN+j-1) = 1 _d 0
         IF (Dmd_min .EQ. Dmd_PC) diags(ilimP+j-1) = 1 _d 0
         IF (Dmd_min .EQ. Dmd_FeC) diags(ilimF+j-1) = 1 _d 0
@@ -1159,7 +1159,7 @@ C Zooplankton respiration is handled in the mortality/exudation loop.
 C==== Growth ===========================================================
 C Growth is growth rate of functional internal carbon
 
-#ifdef DARWIN_ALLOW_CSTORE
+#ifdef DARWIN_ALLOW_EXUDATION
 C To decide the growth rate according to the minimum of C demand and
 C photosynthesis.  To decide the minimum of C demand by the four
 C elements (N, P, Si, Fe), Dmd_XC is the maximum carbon-specific
@@ -1169,9 +1169,9 @@ C nutrient as computed above.
         excretC = MAX(0 _d 0, uptakeDIC - growth)*FracExudeC(j)
         excC = excC + excretC
         storeC = uptakeDIC - growth - excretC
-#else /* without CSTORE */
+#else /* without EXUDATION */
         growth = uptakeDIC
-#endif /* DARWIN_ALLOW_CSTORE */
+#endif /* DARWIN_ALLOW_EXUDATION */
 
 C==== Geider 1997 Chlorophyll ==========================================
 #ifdef DARWIN_ALLOW_GEIDER
@@ -1257,7 +1257,7 @@ C==== Nutrient consumption =============================================
         IF (diazo(j) .GT. 0.0 _d 0) THEN
          diags(iNfix)=diags(iNfix)+uptakeN-uptakeNH4-uptakeNO2-uptakeNO3
         ENDIF
-#ifdef DARWIN_ALLOW_CSTORE
+#ifdef DARWIN_ALLOW_EXUDATION
         diags(iEX) = diags(iEX) + excretC
         diags(iGW) = diags(iGW) + growth
         diags(iDN) = diags(iDN) + Dmd_NC
@@ -1265,7 +1265,7 @@ C==== Nutrient consumption =============================================
         diags(iDFe) = diags(iDFe) + Dmd_FeC
         diags(iDSi) = diags(iDSi) + Dmd_SiC
         diags(iDmin)= diags(iDmin)+ Dmd_min
-#ifdef DARWIN_ALLOW_CSTORE_DIAGS
+#ifdef DARWIN_ALLOW_EXUDATION_DIAGS
         diags(iEXplank+j-1) = diags(iEXplank+j-1) + excretC
         diags(iGWplank+j-1) = diags(iGWplank+j-1) + growth
         diags(iDNplank+j-1) = diags(iDNplank+j-1) + Dmd_NC
@@ -1671,7 +1671,7 @@ c loss of O2 by remineralization
 
 C     DOC is created by #4 PA-assoc solubilization and consumed by #5
       gTr(iDOC )=gTr(iDOC ) + solubilPOC - consumDOC
-#ifdef DARWIN_ALLOW_CSTORE
+#ifdef DARWIN_ALLOW_EXUDATION
       gTr(iDOC )=gTr(iDOC ) + excC
 #endif
       gTr(iDON )=gTr(iDON ) + solubilPON - consumDON

@@ -320,6 +320,21 @@ C       only Coccolithophores have PIC
       ENDDO
 #endif
 
+#ifdef DARWIN_ALLOW_EXUDATION
+# ifndef DARWIN_ALLOW_CSTORE
+C make sure all excess C is exuded when there is no internal store
+      DO jp = 1,nplank
+       IF (FracExudeC(jp) .NE. 1 _d 0 .AND. isPhoto(jp) .NE. 0) THEN
+        WRITE(msgBuf,'(2A,I4)') '** WARNING ** DARWIN_READ_TRAITS: ',
+     &    'Setting FracExudeC to 1 since C store is disabled: ', jp
+        CALL PRINT_MESSAGE( msgBuf, errorMessageUnit,
+     &                      SQUEEZE_RIGHT, myThid )
+       ENDIF
+       FracExudeC(jp) = 1 _d 0
+      ENDDO
+# endif
+#endif
+
 CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
 C     Checks
 CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
@@ -441,7 +456,7 @@ C zero out unused trait entries, so they do not mess up the traits file
 CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
       DO jp=1,nplank
 #ifndef DARWIN_ALLOW_NQUOTA
-#ifndef DARWIN_ALLOW_CSTORE
+#ifndef DARWIN_ALLOW_EXUDATION
        vmaxNH4(jp) = DARWIN_UNUSED
        vmaxNO2(jp) = DARWIN_UNUSED
        vmaxNO3(jp) = DARWIN_UNUSED
@@ -451,21 +466,21 @@ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
        Qnmin(jp) = DARWIN_UNUSED
 #endif
 #ifndef DARWIN_ALLOW_PQUOTA
-#ifndef DARWIN_ALLOW_CSTORE
+#ifndef DARWIN_ALLOW_EXUDATION
        vmaxPO4(jp) = DARWIN_UNUSED
 #endif
        Qpmax(jp) = DARWIN_UNUSED
        Qpmin(jp) = DARWIN_UNUSED
 #endif
 #ifndef DARWIN_ALLOW_FEQUOTA
-#ifndef DARWIN_ALLOW_CSTORE
+#ifndef DARWIN_ALLOW_EXUDATION
        vmaxFeT(jp) = DARWIN_UNUSED
 #endif
        Qfemax(jp) = DARWIN_UNUSED
        Qfemin(jp) = DARWIN_UNUSED
 #endif
 #ifndef DARWIN_ALLOW_SIQUOTA
-#ifndef DARWIN_ALLOW_CSTORE
+#ifndef DARWIN_ALLOW_EXUDATION
        vmaxSiO2(jp) = DARWIN_UNUSED
 #endif
        Qsimax(jp) = DARWIN_UNUSED

@@ -59,7 +59,7 @@ C Contains indices into diagnostics array
       integer ilimC, ilimL
 # endif
 #endif
-#ifdef DARWIN_ALLOW_CSTORE
+#ifdef DARWIN_ALLOW_EXUDATION
       integer iEX
       integer iGW
       integer iDN
@@ -67,7 +67,7 @@ C Contains indices into diagnostics array
       integer iDFe
       integer iDSi
       integer iDmin
-# ifdef DARWIN_ALLOW_CSTORE_DIAGS
+# ifdef DARWIN_ALLOW_EXUDATION_DIAGS
       integer iEXplank
       integer iGWplank
       integer iDNplank
@@ -103,7 +103,7 @@ C Contains indices into diagnostics array
       PARAMETER(ifIphavg= 22)
       PARAMETER(ifTphavg= 23)
       PARAMETER(ifnutavg= 24)
-#ifdef DARWIN_ALLOW_CSTORE
+#ifdef DARWIN_ALLOW_EXUDATION
       PARAMETER(iEX=  25)
       PARAMETER(iGW=  iEX+1)
       PARAMETER(iDN=  iGW+1)
@@ -111,7 +111,7 @@ C Contains indices into diagnostics array
       PARAMETER(iDFe= iDP+1)
       PARAMETER(iDSi= iDFe+1)
       PARAMETER(iDmin=iDSi+1)
-# ifdef DARWIN_ALLOW_CSTORE_DIAGS
+# ifdef DARWIN_ALLOW_EXUDATION_DIAGS
       PARAMETER(iEXplank=iDmin+1)
       PARAMETER(iGWplank=iEXplank+nPhoto)
       PARAMETER(iDNplank=iGWplank+nPhoto)

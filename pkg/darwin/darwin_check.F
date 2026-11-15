@@ -403,32 +403,39 @@ C Bacteria have fixed elemental ratios even when quotas are turned on
       ENDDO
 #endif
 
-C Carbon store is only implemented without quotas
-#ifdef DARWIN_ALLOW_CSTORE
+C Carbon exudation is only implemented without quotas
+#ifdef DARWIN_ALLOW_EXUDATION
 # ifdef DARWIN_ALLOW_NQUOTA
       WRITE(msgBuf,'(2A)') 'DARWIN_CHECK: ERROR: ',
-     & 'DARWIN_ALLOW_CSTORE does not support DARWIN_ALLOW_NQUOTA'
+     & 'DARWIN_ALLOW_EXUDATION does not support DARWIN_ALLOW_NQUOTA'
       CALL PRINT_ERROR( msgBuf , 1)
       STOP 'ABNORMAL END: S/R DARWIN_CHECK'
 # endif
 # ifdef DARWIN_ALLOW_PQUOTA
       WRITE(msgBuf,'(2A)') 'DARWIN_CHECK: ERROR: ',
-     & 'DARWIN_ALLOW_CSTORE does not support DARWIN_ALLOW_PQUOTA'
+     & 'DARWIN_ALLOW_EXUDATION does not support DARWIN_ALLOW_PQUOTA'
       CALL PRINT_ERROR( msgBuf , 1)
       STOP 'ABNORMAL END: S/R DARWIN_CHECK'
 # endif
 # ifdef DARWIN_ALLOW_FEQUOTA
       WRITE(msgBuf,'(2A)') 'DARWIN_CHECK: ERROR: ',
-     & 'DARWIN_ALLOW_CSTORE does not support DARWIN_ALLOW_FEQUOTA'
+     & 'DARWIN_ALLOW_EXUDATION does not support DARWIN_ALLOW_FEQUOTA'
       CALL PRINT_ERROR( msgBuf , 1)
       STOP 'ABNORMAL END: S/R DARWIN_CHECK'
 # endif
 # ifdef DARWIN_ALLOW_SIQUOTA
       WRITE(msgBuf,'(2A)') 'DARWIN_CHECK: ERROR: ',
-     & 'DARWIN_ALLOW_CSTORE does not support DARWIN_ALLOW_SIQUOTA'
+     & 'DARWIN_ALLOW_EXUDATION does not support DARWIN_ALLOW_SIQUOTA'
       CALL PRINT_ERROR( msgBuf , 1)
       STOP 'ABNORMAL END: S/R DARWIN_CHECK'
 # endif
+#endif
+
+#if defined DARWIN_ALLOW_CSTORE && ! defined DARWIN_ALLOW_EXUDATION
+      WRITE(msgBuf,'(2A)') 'DARWIN_CHECK: ERROR: ',
+     & 'DARWIN_ALLOW_CSTORE requires DARWIN_ALLOW_EXUDATION'
+      CALL PRINT_ERROR( msgBuf , 1)
+      STOP 'ABNORMAL END: S/R DARWIN_CHECK'
 #endif
 
 #ifndef DARWIN_ALLOW_CARBON
@@ -549,6 +556,18 @@ C--   Print settings of some CPP flags.
      &                    SQUEEZE_RIGHT , myThid)
 #endif
 
+#ifdef DARWIN_ALLOW_EXUDATION
+      WRITE(msgBuf,'(A)')
+     &'// DARWIN_ALLOW_EXUDATION:               defined'
+      CALL PRINT_MESSAGE( msgBuf, standardMessageUnit,
+     &                    SQUEEZE_RIGHT , myThid)
+#else
+      WRITE(msgBuf,'(A)')
+     &'// DARWIN_ALLOW_EXUDATION:           NOT defined'
+      CALL PRINT_MESSAGE( msgBuf, standardMessageUnit,
+     &                    SQUEEZE_RIGHT , myThid)
+#endif
+
 #ifdef DARWIN_ALLOW_CSTORE
       WRITE(msgBuf,'(A)')
      &'// DARWIN_ALLOW_CSTORE:                  defined'
@@ -561,14 +580,14 @@ C--   Print settings of some CPP flags.
      &                    SQUEEZE_RIGHT , myThid)
 #endif
 
-#ifdef DARWIN_ALLOW_CSTORE_DIAGS
+#ifdef DARWIN_ALLOW_EXUDATION_DIAGS
       WRITE(msgBuf,'(A)')
-     &'// DARWIN_ALLOW_CSTORE_DIAGS:            defined'
+     &'// DARWIN_ALLOW_EXUDATION_DIAGS:         defined'
       CALL PRINT_MESSAGE( msgBuf, standardMessageUnit,
      &                    SQUEEZE_RIGHT , myThid)
 #else
       WRITE(msgBuf,'(A)')
-     &'// DARWIN_ALLOW_CSTORE_DIAGS:        NOT defined'
+     &'// DARWIN_ALLOW_EXUDATION_DIAGS:     NOT defined'
       CALL PRINT_MESSAGE( msgBuf, standardMessageUnit,
      &                    SQUEEZE_RIGHT , myThid)
 #endif
